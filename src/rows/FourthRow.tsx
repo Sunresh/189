@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useModal, ViewModal } from "../../npmlib";
 import { ListLight } from "../ListLight";
 import { useMachineCtx } from "../useMachineCtx";
@@ -16,12 +16,25 @@ const bag = `repeating-linear-gradient(145deg, transparent, transparent 3px, rgb
             linear-gradient(145deg, #222, #333)`;
 export function FourthRow() {
   const { t, meta, sendMd } = useMachineCtx();
-  const { onchildtd, resetSelection } = useMLtCtx();
+  const { onchildtd, resetSelection, setField, openMod, closeMod } =
+    useMLtCtx();
   const mtitle = useGlobal("machine_items");
   const rmodal = useModal();
   const mmodal = useModal();
   const [selectedmach, setSelectedmach] = useState(null);
   const { bulkSelect10, selected } = useMCtx();
+
+  useEffect(() => {
+    if (openMod) {
+      rmodal.open();
+      setField("openMod", false);
+    }
+    if (closeMod) {
+      rmodal.close();
+      setField("closeMod", false);
+    }
+  }, [openMod, closeMod]);
+
   function opencha(e: any) {
     onchildtd(e.currentTarget.dataset.index);
     resetSelection();
@@ -172,7 +185,7 @@ export function FourthRow() {
         isOpen={rmodal.isOpen}
         onClose={rmodal.close}
         title={t("state")}
-        body={<ListLight onfinish={rmodal.close} />}
+        body={<ListLight />}
       />
 
       <ViewModal

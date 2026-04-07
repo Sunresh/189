@@ -1,7 +1,7 @@
 import { useMachineCtx } from "./useMachineCtx";
 import { useMLtCtx } from "./useManualLight";
 
-export function ListLight({ onfinish }: any) {
+export function ListLight() {
   const { t } = useMachineCtx();
   const {
     toggleSelectAll,
@@ -11,10 +11,11 @@ export function ListLight({ onfinish }: any) {
     selectedKeys,
     isAllSelected,
     allalpha,
+    setField
   } = useMLtCtx();
   function handleBa() {
     handleBatchAction();
-    onfinish();
+    setField("closeMod", true);
   }
   return (
     <div>

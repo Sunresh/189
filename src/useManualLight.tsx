@@ -5,12 +5,25 @@ import { machincolor } from "./machineColor";
 const MLtCtx = createContext<any>(null);
 export const MLightCTX = ({ children }: any) => {
   const { meta, sendMd } = useMachineCtx();
-  const [allalpha, setAllAlpha] = useState<any[]>([]);
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
-  const [isAllSelected, setIsAllSelected] = useState(false);
-  const [item, setCurrID] = useState(null);
+  const [state, setState] = useState<any>({
+    allalpha: [],
+    selectedKeys: new Set<string>(),
+    isAllSelected: false,
+    item: null,
+    openMod: false,
+    closeMod: false,
+  });
+  const setField = (key: string, value: any) => {
+    setState((prev: any) => ({ ...prev, [key]: value }));
+  };
+  const getField = (key: string) => state[key];
+  const allalpha = state.allalpha;
+  const selectedKeys = state.selectedKeys;
+  const isAllSelected = state.isAllSelected;
+  const item = state.item;
+
   useEffect(() => {
-     if (meta && item !== null) {
+    if (meta && item !== null) {
       const colorMap = new Map();
       machincolor.forEach((color) => {
         if (color.id) {
@@ -49,49 +62,49 @@ export const MLightCTX = ({ children }: any) => {
             khanji: colorInfo?.khanji || key,
           };
         });
-      setAllAlpha(filtered);
+      setField("allalpha", filtered);
     }
-  }, [meta,item]);
+  }, [meta, item]);
   useEffect(() => {
     // When switching to a new machine, clear previous selections
-    setSelectedKeys(new Set());
-    setIsAllSelected(false);
+    setField("selectedKeys", new Set());
+    setField("isAllSelected", false);
   }, [item]);
-
   // Toggle single item selection
   const toggleSelection = (key: string) => {
-    setSelectedKeys((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(key)) {
-        newSet.delete(key);
-      } else {
-        newSet.add(key);
-      }
-      return newSet;
-    });
+    setField(
+      "selectedKeys",
+      ((prev) => {
+        const newSet = new Set(prev);
+        newSet.has(key) ? newSet.delete(key) : newSet.add(key);
+        return newSet;
+      })(state.selectedKeys),
+    );
   };
+
   // Select all / Deselect all
   const toggleSelectAll = () => {
     if (isAllSelected) {
-      setSelectedKeys(new Set());
-      setIsAllSelected(false);
+      setField("selectedKeys", new Set());
+      setField("isAllSelected", false);
     } else {
-      const allKeys = allalpha.map((item) => item.key);
-      setSelectedKeys(new Set(allKeys));
-      setIsAllSelected(true);
+      const allKeys = allalpha.map((item: any) => item.key);
+      setField("selectedKeys", new Set(allKeys));
+      setField("isAllSelected", true);
     }
   };
   // Select specific group (e.g., all with certain value)
   const selectByValue = (value: any) => {
     const keysToSelect = allalpha
-      .filter((item) => item.value === value)
-      .map((item) => item.key);
-    setSelectedKeys(new Set(keysToSelect));
-    setIsAllSelected(false);
+      .filter((item: any) => item.value === value)
+      .map((item: any) => item.key);
+    setField("selectedKeys", new Set(keysToSelect));
+
+    setField("isAllSelected", false);
   };
   // Get selected items data
   const getSelectedData = () => {
-    return allalpha.filter((item) => selectedKeys.has(item.key));
+    return allalpha.filter((item: any) => selectedKeys.has(item.key));
   };
   function confirmSelection(selected: any[]) {
     const sel = selected.map((v: any) => v.key); // ["colA", "colB"]
@@ -100,6 +113,7 @@ export const MLightCTX = ({ children }: any) => {
     const sql = `UPDATE machinehyaku SET ${setClause} WHERE id_ = 1;`;
     sendMd(sql);
     resetSelection();
+    setField("closeMod", true);
   }
   // Handle batch action on selected items
   const handleBatchAction = () => {
@@ -110,16 +124,16 @@ export const MLightCTX = ({ children }: any) => {
     }
   };
   const onchildtd = (key: any) => {
-    setCurrID(key);
+    setField("item", key);
   };
   const resetSelection = () => {
-  setSelectedKeys(new Set());
-  setIsAllSelected(false);
-};
-
+    setField("selectedKeys", new Set());
+    setField("isAllSelected", false);
+  };
   return (
     <MLtCtx.Provider
       value={{
+        ...state,
         toggleSelectAll,
         handleBatchAction,
         selectByValue,
@@ -129,7 +143,9 @@ export const MLightCTX = ({ children }: any) => {
         allalpha,
         onchildtd,
         confirmSelection,
-        resetSelection
+        resetSelection,
+        setField,
+        getField,
       }}
     >
       {children}

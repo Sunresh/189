@@ -5,11 +5,56 @@ import { WorkerList } from "../list/WorkerList";
 import { PartList } from "../list/PartList";
 import { useEffect, useState } from "react";
 import { machincolor } from "../machineColor";
+import { WLight } from "../WLight";
+
+function das({ meta, item }: any) {
+  const colorMap = new Map();
+  machincolor.forEach((color) => {
+    if (color.id) {
+      colorMap.set(color.id, color);
+    }
+  });
+  const keys = Object.keys(meta);
+  const excludedKeys = new Set([
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "in_operation",
+    "in_production",
+    "error",
+    "machine_name",
+    "power_on",
+    "process_complete",
+    "ready_for_operation",
+    "counter",
+  ]);
+  const orderedKeys = keys.sort();
+  const filtered = orderedKeys
+    .filter((key) => {
+      const base = key.substring(0, key.lastIndexOf("_"));
+      return key.endsWith(`_${item}`) && !excludedKeys.has(base);
+    })
+    .map((key) => {
+      const base = key.substring(0, key.lastIndexOf("_"));
+      const colorInfo = colorMap.get(base);
+      return {
+        key,
+        value: meta[key],
+        background: colorInfo?.background || "#f0f0f0",
+        textColor: colorInfo?.text || "navy",
+        khanji: colorInfo?.khanji || key,
+      };
+    });
+  return filtered;
+}
 export function ThirdRow() {
   const { t, meta } = useMachineCtx();
   const wmodal = useModal();
   const pmodal = useModal();
+  const lmodal = useModal();
   const [allalpha, setAllAlpha] = useState<any>(null);
+
   useEffect(() => {
     if (meta) {
       const colorMap = new Map();
@@ -57,6 +102,15 @@ export function ThirdRow() {
       setAllAlpha(filtered?.[0]?.background);
     }
   }, [meta]);
+  const [wlist, setWlist] = useState<any>([]);
+  const handLight = () => {
+    const sks = Array.from({ length: 10 }, (_, i) =>
+      das({ meta, item: i + 1 }),
+    ).flat();
+    setWlist(sks);
+    lmodal.open();
+  };
+
   return (
     <div
       style={{
@@ -84,10 +138,10 @@ export function ThirdRow() {
       </div>
 
       <div
+        onClick={handLight}
         style={{
           ...btnStyle,
-          backgroundColor:
-            meta.auto_manual === 1 ? allalpha : "rgb(255, 0, 0)",
+          backgroundColor: meta.auto_manual === 1 ? allalpha : "rgb(255, 0, 0)",
         }}
       >
         <div style={{ ...titleStyle }}>{t("state")}２</div>
@@ -109,6 +163,12 @@ export function ThirdRow() {
         onClose={wmodal.close}
         title={t("worker")}
         body={<WorkerList wkrclicked={wmodal.close} />}
+      />
+      <ViewModal
+        isOpen={lmodal.isOpen}
+        onClose={lmodal.close}
+        title={t("state")}
+        body={<WLight alldata={wlist} />}
       />
     </div>
   );
