@@ -168,7 +168,7 @@ export function ThirdRow() {
         isOpen={lmodal.isOpen}
         onClose={lmodal.close}
         title={t("state")}
-        body={<WLight alldata={wlist} />}
+        body={<WLight alldata={wlist} closemod={lmodal.close} />}
       />
     </div>
   );

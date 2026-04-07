@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useMachineCtx } from "./useMachineCtx";
 import { machincolor } from "./machineColor";
+import { setGlobal } from "./storeActions";
 
 const MLtCtx = createContext<any>(null);
 export const MLightCTX = ({ children }: any) => {
@@ -69,6 +70,7 @@ export const MLightCTX = ({ children }: any) => {
     // When switching to a new machine, clear previous selections
     setField("selectedKeys", new Set());
     setField("isAllSelected", false);
+    setGlobal("mlight", item);
   }, [item]);
   // Toggle single item selection
   const toggleSelection = (key: string) => {

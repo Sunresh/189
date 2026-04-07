@@ -135,7 +135,6 @@ export function ListLight() {
             }}
             title={`${item.khanji}: ${item.value}`}
           >
-            {/* Selection indicator */}
             {selectedKeys.has(item.key) && (
               <div
                 style={{
@@ -158,16 +157,7 @@ export function ListLight() {
                 ✓
               </div>
             )}
-
             <div style={{ alignItems: "center", gap: "0.75rem" }}>
-              <div
-                style={{
-                  fontWeight: "bold",
-                  fontSize: "1rem",
-                }}
-              >
-                {item.key}
-              </div>
               <div
                 style={{
                   fontSize: "1rem",

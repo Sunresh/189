@@ -19,6 +19,7 @@ export function FourthRow() {
   const { onchildtd, resetSelection, setField, openMod, closeMod } =
     useMLtCtx();
   const mtitle = useGlobal("machine_items");
+  const mlight = useGlobal("mlight");
   const rmodal = useModal();
   const mmodal = useModal();
   const [selectedmach, setSelectedmach] = useState(null);
@@ -77,7 +78,9 @@ export function FourthRow() {
       </button>
     </span>
   );
-
+const mtitlelight = (
+  <span>{t("state")}  {t("machine")} {mlight ?? ""} </span>
+);
   return (
     <div
       style={{
@@ -184,7 +187,7 @@ export function FourthRow() {
       <ViewModal
         isOpen={rmodal.isOpen}
         onClose={rmodal.close}
-        title={t("state")}
+        title={mtitlelight}
         body={<ListLight />}
       />
 
