@@ -17,9 +17,8 @@
   },
   "scripts": {
     "rs": "vite",
-    "build": "git add . && git commit -m \"local seat beautiful\" && vite build && gitk --all",
-    "preview": "vite preview",
-    "g":"git gui"
+    "build": "git add . && git commit -m \"local seat beautiful\" && vite build && git gui",
+    "preview": "vite preview"
   },
   "eslintConfig": {
     "extends": [
