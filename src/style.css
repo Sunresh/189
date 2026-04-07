@@ -1,0 +1,87 @@
+.flow-border {
+    position: relative;
+    padding: 1px;
+    overflow: hidden;
+    background: transparent;
+}
+
+.flow-border::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    right: -10%;
+    left: -10%;
+    background: radial-gradient(ellipse at 10% 70%,
+            #00ff22 0%,
+            #00ff22 20%,
+            #00000000 20%,
+            #00000000 100%);
+    animation: flow 10.5s linear infinite;
+    z-index: 0;
+}
+
+.flow-border>* {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes flow {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+.mtitle {
+    animation: flash 7.5s infinite;
+}
+
+@keyframes flash {
+    0% {
+        background-color: #ffffff;
+    }
+
+    25% {
+        background-color: #00ff1135;
+    }
+
+    50% {
+        background-color: #ffffff;
+    }
+
+    75% {
+        background-color: #00ff1135;
+    }
+
+    100% {
+        background-color: #ffffff;
+    }
+}
+
+
+.myele {
+  display: block;
+  height: 100%;
+  width: calc(100% - 4px);
+  border-radius: 7px;
+  border: 0.5px solid #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, .1),
+    0 1px 3px rgba(0, 0, 0, .2),
+    0 0 5px rgba(0, 0, 0, .1);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+  background: radial-gradient(circle, rgba(160, 249, 249, 0.9), rgba(185, 252, 252, 0.9), rgb(210, 255, 255, 0.9));
+  text-shadow:
+    -1px -1px 0 #ffffff,
+    1px 1px 0 #000000,
+    1px 1px 0 #000000,
+    1px 1px 0 #ffffff;
+
+  transform: translateY(-1px);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, .2),
+    0 2px 6px rgba(0, 0, 0, .3),
+    0 0 10px rgba(0, 0, 0, .2);
+}

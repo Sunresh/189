@@ -1,0 +1,26 @@
+export const machincolor = [
+    { khanji: "保全", label: "C", id: "p18", background: "lightpink", text: "navy", key: "C", },
+    { khanji: '運転中', label: 'yy', id: 'p1', background: 'cyan', text: 'navy' },
+    { khanji: '異常', label: 'ee', id: 'p2', background: 'red', text: 'white' },
+    { khanji: '完了', label: 'cc', id: 'p3', background: 'orange', text: 'navy' },
+    { khanji: '運転準備', label: 'oo', id: 'p4', background: 'darkgreen', text: 'white' },
+    // 16 pack ///
+    { khanji: '朝礼', label: 'A', id: 'morning', background: 'white', text: 'navy' },
+    { khanji: '点検', label: 'B', id: 'in_repair', background: 'lightpink', text: 'navy' },
+    { khanji: '寸法チェック', label: 'C', id: 'dimention_adjustment', background: 'maroon', text: 'white' },
+    { khanji: '段取り', label: 'D', id: 'chip', background: 'teal', text: 'white' },
+    { khanji: '刃具交換', label: 'E', id: 'tool_replacement', background: 'blue', text: 'white' },
+    { khanji: '製品運搬', label: 'F', id: 'transpotation', background: 'greenyellow', text: 'navy' },
+    { khanji: '材料待ち', label: 'G', id: 'material', background: 'yellow', text: 'navy' },
+    { khanji: '段取り待ち', label: 'H', id: 'setup', background: 'deeppink', text: 'navy' },
+    { khanji: '清掃', label: 'I', id: 'cleaning', background: 'black', text: 'white' },
+    { khanji: '書類記入', label: 'J', id: 'report', background: 'burlywood', text: 'navy' },
+    { khanji: '計画休止', label: 'K', id: 'TPM', background: 'coral', text: 'white' },
+    { khanji: '故障', label: 'L', id: 'failure', background: 'purple', text: 'white' },
+    { khanji: '選別', label: 'M', id: 'sorting', background: 'lavender', text: 'navy' },
+    { khanji: '修正', label: 'N', id: 'correction', background: 'olive', text: 'navy' },
+    { khanji: '伝達教育', label: 'O', id: 'transmission', background: 'springgreen', text: 'navy' },
+    { khanji: 'その他', label: 'P', id: 'others', background: 'lemonchiffon', text: 'navy' },
+    // 16 pack end ///
+    { khanji: '電源', label: 'Aa', id: 'morning', background: '#f7ab5a', text: 'navy' },
+];
